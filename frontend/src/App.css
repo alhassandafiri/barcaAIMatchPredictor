@@ -1,0 +1,102 @@
+/* --- AI Predictor Custom UI --- */
+.app-container {
+  padding: 40px 20px;
+  max-width: 450px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.app-header h2 {
+  color: #004D98; /* Barca Blue */
+  margin-bottom: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .app-header h2 { color: #A50044; /* Barca Red */ }
+}
+
+.predict-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+  background: var(--code-bg);
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.form-input {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  font-family: var(--sans);
+  font-size: 16px;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #004D98;
+}
+
+.submit-btn {
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #004D98;
+  color: white;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s, background 0.2s;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: #003366;
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.result-card {
+  margin-top: 30px;
+  padding: 20px;
+  border-radius: 12px;
+  animation: popIn 0.3s ease-out forwards;
+  box-shadow: var(--shadow);
+}
+
+.result-card h3 {
+  margin: 0;
+  color: white;
+}
+
+/* Dynamic Result Colors */
+.result-card.win { background: #22c55e; }
+.result-card.loss { background: #ef4444; }
+.result-card.draw { background: #f59e0b; }
+.result-card.error { background: var(--border); }
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
